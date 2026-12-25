@@ -1,4 +1,4 @@
-import {wedding} from './config.js';
+import {wedding} from './config.js?v=live1';
 
 for (const label of document.querySelectorAll('[data-names]')) label.textContent = wedding.names;
 const heading = document.querySelector('#names');
@@ -132,15 +132,7 @@ form.addEventListener('change', updateGuestFields);
 updateGuestFields();
 name.addEventListener('input', () => name.setCustomValidity(''));
 
-if (!wedding.apiOrigin && location.hostname.endsWith('.github.io')) {
-  form.hidden = true;
-  const preview = document.createElement('p');
-  preview.className = 'notice';
-  preview.textContent = '请柬预览中，出席回执暂未开放。';
-  form.before(preview);
-} else {
-  submit.disabled = false;
-}
+submit.disabled = false;
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (submit.disabled) return;

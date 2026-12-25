@@ -13,5 +13,5 @@ export const wedding = {
   photos: [],
   replyBy: '',
   // For GitHub Pages, use the deployed Worker's HTTPS origin without a trailing slash.
-  apiOrigin: ''
+  apiOrigin: 'https://wedding-rsvp.weikaixu.workers.dev'
 };

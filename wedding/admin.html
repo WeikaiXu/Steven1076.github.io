@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>管理出席回执</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./admin.js?v=live1"></script>
+</head>
+<body>
+  <header class="top wrap"><a class="wordmark" href="./">返回婚礼邀请</a></header>
+  <main class="admin wrap">
+    <h1>管理出席回执</h1>
+    <form id="login">
+      <label for="password">管理密码</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit" class="button">查看回执</button>
+    </form>
+    <section id="dashboard" class="panel" aria-label="回执列表" hidden>
+      <p id="totals" role="status"></p>
+      <div class="admin-actions">
+        <button class="button" id="export">下载 CSV</button>
+        <button class="button muted-button" id="refresh">刷新</button>
+        <button class="button muted-button" id="logout">退出</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">姓名</th><th scope="col">是否出席</th><th scope="col">人数</th><th scope="col">饮食需求</th><th scope="col">留言</th><th scope="col">提交时间</th></tr></thead>
+          <tbody id="responses"></tbody>
+        </table>
+      </div>
+    </section>
+    <p class="notice" id="admin-error" role="alert" hidden></p>
+  </main>
+</body>
+</html>
