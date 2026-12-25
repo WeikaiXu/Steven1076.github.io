@@ -106,7 +106,7 @@ async function showPhotos(sources) {
 showPhotos(wedding.photos || []);
 
 const form = document.querySelector('#reply-form');
-const submit = form.querySelector('button');
+const submit = form.querySelector('button[type=submit]');
 const fields = document.querySelector('#guest-fields');
 const error = document.querySelector('#reply-error');
 const confirmation = document.querySelector('#confirmed');
@@ -122,12 +122,41 @@ function replyId() {
   return [hex.slice(0, 8), hex.slice(8, 12), hex.slice(12, 16), hex.slice(16, 20), hex.slice(20)].join('-');
 }
 
-function updateGuestFields() {
-  const attending = form.elements.attendance.value === 'yes';
-  fields.hidden = !attending;
-  for (const control of fields.querySelectorAll('input')) control.disabled = !attending;
+const guests = form.elements.guests;
+const decrease = document.querySelector('#decrease');
+const increase = document.querySelector('#increase');
+let previousCount = '1';
+
+function updateCountButtons() {
+  decrease.disabled = guests.disabled || guests.valueAsNumber <= Number(guests.min);
+  increase.disabled = guests.disabled || guests.valueAsNumber >= Number(guests.max);
 }
 
+function updateGuestFields() {
+  const attendance = form.elements.attendance.value;
+  const declining = attendance === 'no';
+  if (declining && !guests.disabled) {
+    previousCount = guests.validity.valid ? guests.value : '1';
+    guests.value = '0';
+  } else if (!declining && guests.disabled) {
+    guests.value = previousCount;
+  }
+  guests.disabled = declining;
+  fields.hidden = attendance !== 'yes';
+  form.elements.dietary.disabled = fields.hidden;
+  updateCountButtons();
+}
+
+decrease.addEventListener('click', () => {
+  guests.stepDown();
+  updateCountButtons();
+});
+increase.addEventListener('click', () => {
+  guests.stepUp();
+  updateCountButtons();
+});
+guests.addEventListener('input', updateCountButtons);
+window.addEventListener('pageshow', updateGuestFields);
 form.addEventListener('change', updateGuestFields);
 updateGuestFields();
 name.addEventListener('input', () => name.setCustomValidity(''));
@@ -169,7 +198,7 @@ form.addEventListener('submit', async event => {
       throw new Error(result.error || '提交失败，请稍后再试。');
     }
     document.querySelector('#confirmation-message').textContent = reply.attendance === 'yes'
-      ? '谢谢你的回复，期待婚礼上见到你！'
+      ? '已为你登记 ' + reply.guests + ' 人出席，婚礼见！'
       : '谢谢你告诉我们，也谢谢你的祝福。';
     form.hidden = true;
     confirmation.hidden = false;

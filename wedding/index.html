@@ -9,8 +9,8 @@
   <title>伍沛璇 &amp; 许惟锴 · 婚礼邀请</title>
   <link rel="preload" href="./fonts/script.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./fonts/roman.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./invite.js?v=live1"></script>
+  <link rel="stylesheet" href="./style.css?v=guests">
+  <script type="module" src="./invite.js?v=guests"></script>
 </head>
 <body class="invitation">
   <main class="sheet">
@@ -91,9 +91,15 @@
             <label><input type="radio" name="attendance" value="no"> 无法出席</label>
           </div>
         </fieldset>
+        <div class="party-size">
+          <label for="guests">出席人数 <small>含本人</small></label>
+          <div class="stepper">
+            <button type="button" id="decrease" aria-label="减少人数" disabled>−</button>
+            <input id="guests" name="guests" type="number" inputmode="numeric" min="1" max="10" value="1" required>
+            <button type="button" id="increase" aria-label="增加人数">＋</button>
+          </div>
+        </div>
         <div id="guest-fields" class="fields" hidden>
-          <label for="guests">出席人数（含你本人）</label>
-          <input id="guests" name="guests" type="number" inputmode="numeric" min="1" max="10" value="1" disabled required>
           <label for="dietary">饮食需求 <small>选填</small></label>
           <input id="dietary" name="dietary" maxlength="300" placeholder="例如素食或食物过敏" disabled>
         </div>

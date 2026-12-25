@@ -221,7 +221,30 @@ input:not([type="radio"]), textarea {
   font: 1rem/1.7 var(--sans);
 }
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
-input[type="number"] { max-width: 120px; }
+.party-size, .stepper { display: flex; align-items: center; }
+.party-size {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.stepper { border: 1px solid var(--rule); }
+.stepper button, .stepper input[type="number"] {
+  width: 45px;
+  height: 46px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  text-align: center;
+  font: 1.12rem/1 var(--sans);
+}
+.stepper button { cursor: pointer; color: var(--wine); font-size: 1.25rem; }
+.stepper button:enabled:active { background: #852b3014; }
+.stepper button:disabled { opacity: .36; cursor: default; }
+.stepper input[type="number"] { appearance: textfield; }
+.stepper input::-webkit-inner-spin-button,
+.stepper input::-webkit-outer-spin-button { appearance: none; margin: 0; }
 textarea { resize: vertical; }
 fieldset { border: 0; padding: 0; margin: 0 0 20px; }
 legend { padding: 0; margin-bottom: 5px; }
