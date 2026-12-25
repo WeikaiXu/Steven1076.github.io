@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="伍沛璇与许惟锴的婚礼邀请。2027 年 5 月 15 日，上海西郊宾馆。">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f5f1e7">
+  <title>伍沛璇 &amp; 许惟锴 · 婚礼邀请</title>
+  <link rel="preload" href="./fonts/script.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/roman.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./invite.js"></script>
+</head>
+<body class="invitation">
+  <main class="sheet">
+    <header class="cover">
+      <nav aria-label="请柬导航">
+        <a href="#details" lang="en" aria-label="查看婚礼时间和地点">Shanghai, China</a>
+        <a href="#rsvp" class="jump" aria-label="填写出席回执">RSVP <span>回执</span></a>
+      </nav>
+      <div class="letterhead" lang="en">
+        <span class="script">The</span>
+        <p>Wedding Invitation</p>
+      </div>
+      <div class="keepsake">
+        <span id="year">2027</span>
+        <div class="frame">
+          <img class="hero-art" src="./doves.jpg" alt="" fetchpriority="high">
+          <div class="photos" role="group" aria-label="婚礼照片" hidden></div>
+        </div>
+        <span id="month-day">5.15</span>
+      </div>
+      <div class="photo-controls" hidden>
+        <button type="button" class="previous" aria-label="上一张">‹</button>
+        <output aria-live="polite"></output>
+        <button type="button" class="next" aria-label="下一张">›</button>
+      </div>
+      <dialog id="photo-viewer" aria-label="照片大图">
+        <img alt="">
+        <button type="button">关闭</button>
+      </dialog>
+      <h1 id="names"><span>伍沛璇</span> <span class="name-join">&amp;</span> <span>许惟锴</span></h1>
+      <p class="signature" lang="en"><span>Peixuan</span> <i>Steven</i></p>
+      <div class="letter">
+        <p>我们即将步入婚姻的殿堂。<br>诚邀你来参加我们的婚礼，<br>一起见证这一刻，分享这一天的喜悦。</p>
+        <p lang="en">We would love for you to join us as we say “I do.”<br>It would mean so much to share this day with you.</p>
+      </div>
+    </header>
+    <div class="details" id="details">
+      <section class="date" aria-label="婚礼流程">
+        <h2 lang="en">Date</h2>
+        <time class="script" id="date" datetime="2027-05-15">2027.5.15</time>
+        <ol class="timeline">
+          <li><time datetime="15:00">15:00</time><span>签到</span></li>
+          <li><time datetime="15:38">15:38</time><span>仪式</span></li>
+          <li><time datetime="18:08">18:08</time><span>晚宴</span></li>
+          <li><time datetime="19:28">19:28</time><span lang="en">After Party</span></li>
+        </ol>
+      </section>
+      <div class="visit">
+        <section class="location" aria-label="婚礼地点">
+          <h2 lang="en">Location</h2>
+          <p class="address"><span id="address">上海市长宁区虹桥路1921号</span><br><span id="venue">西郊宾馆</span></p>
+          <img class="villa" src="./villa.jpg" alt="">
+          <p class="travel">地铁乘 10 号线至水城路站，3 号口出。<br>打车可导航至「上海西郊宾馆」。</p>
+          <a class="map-link" href="https://www.amap.com/search?query=上海西郊宾馆虹桥路1921号" target="_blank" rel="noopener">查看地图</a>
+        </section>
+        <section class="dress" aria-label="着装建议">
+          <h2 lang="en">Dress Code</h2>
+          <p>着装建议</p>
+          <ul class="colors">
+            <li>纯白</li><li>象牙白</li><li>栗棕</li><li>酒红</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+    <section class="reply" id="rsvp" aria-labelledby="reply-title">
+      <div class="reply-intro">
+        <h2 id="reply-title"><span lang="en">RSVP</span><span>出席回执</span></h2>
+        <p id="deadline" hidden></p>
+      </div>
+      <noscript>请开启浏览器的 JavaScript 功能后填写回执。</noscript>
+      <form id="reply-form" method="post">
+        <label for="name">你的姓名 <span class="required" aria-hidden="true">*</span></label>
+        <input id="name" name="name" autocomplete="name" maxlength="80" required>
+        <fieldset>
+          <legend>你能来参加吗？ <span class="required" aria-hidden="true">*</span></legend>
+          <div class="choices">
+            <label><input type="radio" name="attendance" value="yes" required> 我会出席</label>
+            <label><input type="radio" name="attendance" value="no"> 无法出席</label>
+          </div>
+        </fieldset>
+        <div id="guest-fields" class="fields" hidden>
+          <label for="guests">出席人数（含你本人）</label>
+          <input id="guests" name="guests" type="number" inputmode="numeric" min="1" max="10" value="1" disabled required>
+          <label for="dietary">饮食需求 <small>选填</small></label>
+          <input id="dietary" name="dietary" maxlength="300" placeholder="例如素食或食物过敏" disabled>
+        </div>
+        <label for="message">给我们的留言 <small>选填</small></label>
+        <textarea id="message" name="message" maxlength="600" rows="2"></textarea>
+        <button class="button" type="submit" disabled>提交回执</button>
+        <p class="notice" id="reply-error" role="alert" hidden></p>
+      </form>
+      <div id="confirmed" class="confirmation" tabindex="-1" hidden>
+        <h3>收到你的回执了</h3>
+        <p id="confirmation-message"></p>
+      </div>
+    </section>
+    <footer>
+      <p>愿你永远被爱和快乐包围。<br>欢迎来玩，婚礼见！</p>
+      <span data-names>伍沛璇 &amp; 许惟锴</span>
+    </footer>
+  </main>
+</body>
+</html>
